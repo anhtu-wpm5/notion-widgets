@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js'></script>
+  <style>
+    :root { --bg: #fdf5e6; --text: #4a4a4a; --today: #f3e1d3; }
+    body { background-color: var(--bg); margin: 0; padding: 10px; font-family: sans-serif; display: flex; justify-content: center; }
+    #calendar { width: 100%; max-width: 300px; color: var(--text); }
+    .fc-toolbar-title { font-size: 1.1em !important; font-weight: bold; }
+    .fc-day-today { background: var(--today) !important; border-radius: 50%; }
+    .fc-daygrid-event-dot { border-color: brown !important; border-width: 3px !important; }
+    .fc-scrollgrid { border: none !important; }
+    .fc-theme-standard td, .fc-theme-standard th { border: none !important; }
+  </style>
+</head>
+<body>
+  <div id="calendar"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth',
+        headerToolbar: { left: 'prev', center: 'title', right: 'next' },
+        // Link lịch mặc định (Ngày lễ VN) - bạn có thể thay bằng link .ics của bạn sau
+        events: 'https://calendar.google.com/calendar/ical/en.vietnamese%23holiday%40group.v.calendar.google.com/public/basic.ics', 
+        height: 'auto'
+      });
+      calendar.render();
+    });
+  </script>
+</body>
+</html>
